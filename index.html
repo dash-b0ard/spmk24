@@ -118,6 +118,18 @@ html,body{margin:0;padding:0;background:#f2f2f7}
 @media (prefers-reduced-motion:reduce){.dash-skeleton{animation:none}}
 .sp #flags-table td:first-child{white-space:nowrap}
 .sp .foot{margin-top:28px;font-size:11.5px;color:var(--p-muted)}
+.sp .c8{background:#eeecfb;color:#4a3aa7}
+.sp .roles{display:inline-flex;align-items:center;gap:4px;padding:4px;background:var(--p-surface);border-radius:12px;box-shadow:var(--sp-shadow);margin-bottom:10px;flex-wrap:wrap}
+.sp .roles .caps{padding:0 8px 0 6px}
+.sp .roles button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--p-text);padding:6px 14px;border-radius:9px;cursor:pointer}
+.sp .roles button:hover{background:var(--p-surface-2)}
+.sp .roles button.on{background:var(--p-accent);color:#fff}
+.sp #buses .only-dir,.sp #buses .only-mech,.sp #buses .only-acc{display:none}
+.sp #buses.view-dir .only-dir,.sp #buses.view-mech .only-mech,.sp #buses.view-acc .only-acc{display:block}
+.sp #buses.view-mech .rv:not(.rv-mech),.sp #buses.view-acc .rv:not(.rv-acc){display:none}
+.sp tr.flagged td{background:var(--p-bad-soft)}
+.sp details.bus-defs{margin-top:20px;font-size:12.5px;color:var(--p-muted);line-height:1.6}
+.sp details.bus-defs summary{cursor:pointer;color:var(--p-text);font-weight:500}
 </style>
 
 <div class="sp">
@@ -141,6 +153,10 @@ html,body{margin:0;padding:0;background:#f2f2f7}
       <details class="topic" data-topic="sites">
         <summary><span class="ti c4"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tn">Объекты</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
         <ul><li>Срыв графика: <b data-draw="sitescrit" data-source="kpi" data-field="sites_critical" data-row="0">—</b>, отставание от 5 п.п.: <b data-draw="behindn" data-source="kpi" data-field="sites_behind" data-row="0">—</b></li><li>Хуже всего — <b data-draw="worstsite" data-source="kpi" data-field="worst_site" data-row="0">—</b> (<b data-draw="worstlag" data-source="kpi" data-field="worst_lag" data-row="0">—</b>)</li></ul>
+      </details>
+      <details class="topic" data-topic="buses">
+        <summary><span class="ti c8"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3 11h18M7 17v2M17 17v2"/></svg></span><span class="tn">Микроавтобусы</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+        <ul><li>Лишний пробег: <b data-draw="bkmover" data-source="bus_kpi" data-field="km_over_buses" data-row="0">—</b> из <b data-draw="btotal" data-source="bus_kpi" data-field="buses_total" data-row="0">—</b> машин</li><li>Топливо сверх лимита: <b data-draw="bfuelover" data-source="bus_kpi" data-field="fuel_over_l" data-row="0">—</b></li><li>ТО и документы: <b data-draw="bservice" data-source="bus_kpi" data-field="service_alerts" data-row="0">—</b> напоминаний, срочно — <b data-draw="burgentbus" data-source="bus_kpi" data-field="urgent_bus" data-row="0">—</b></li></ul>
       </details>
       <details class="topic" data-topic="fuel">
         <summary><span class="ti c5"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10"/><path d="M14 8l3 3v6a2 2 0 0 0 4 0V9l-3-3"/></svg></span><span class="tn">Топливо и автопарк</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
@@ -252,6 +268,60 @@ html,body{margin:0;padding:0;background:#f2f2f7}
     </div>
   </div>
     </section>
+    <section class="page view-dir" id="buses" hidden>
+      <div class="ph"><div class="caps">Микроавтобусы</div><h2>Пробег и топливо без GPS</h2><p class="note">План считается от известного расстояния до объекта: утром туда, вечером обратно, днём автобус ждёт бригаду на объекте. Факт — по фото одометра утром и вечером и по выгрузке топливных карт. Неделя с <b data-draw="bweek" data-source="bus_kpi" data-field="week" data-row="0">—</b>.</p></div>
+      <div class="roles" role="group" aria-label="Чей вид показать"><span class="caps">Вид для</span><button type="button" data-view="dir" class="on" aria-pressed="true">Директор</button><button type="button" data-view="mech" aria-pressed="false">Механик</button><button type="button" data-view="acc" aria-pressed="false">Бухгалтер</button></div>
+      <p class="note only-dir">Директор видит всё и единственный меняет нормы расхода, допуски и лимиты.</p>
+      <p class="note only-mech">Механик видит пробег, одометр и ТО: проверяет, что все 7 водителей сдали фото, и ведёт ТО, техосмотр и страховки. Топливо и деньги ему не показываются.</p>
+      <p class="note only-acc">Бухгалтер видит топливо: загружает выгрузку топливных карт, сверяет её с нормой и списывает по путевым листам. Маршруты и ТО ему не показываются.</p>
+      <div class="tiles" style="margin-bottom:12px">
+        <div class="card tile rv rv-dir rv-mech"><div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-6 4 3 4-6"/></svg></span><span class="lab">Пробег за неделю, км</span></div><div class="big" data-draw="bfact" data-source="bus_kpi" data-field="fact_km" data-row="0">—</div><div class="sub">по маршрутам положено <span data-draw="bplan" data-source="bus_kpi" data-field="plan_km" data-row="0">—</span></div></div>
+        <div class="card tile rv rv-dir rv-mech"><div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span><span class="lab">Лишний пробег</span></div><div class="big" data-draw="bkmover" data-source="bus_kpi" data-field="km_over_buses" data-row="0">—</div><div class="sub">машин проехали больше разрешённого</div></div>
+        <div class="card tile rv rv-dir rv-acc"><div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10"/><path d="M14 8l3 3v6a2 2 0 0 0 4 0V9l-3-3"/></svg></span><span class="lab">Топливо сверх лимита</span></div><div class="big" data-draw="bfuelover" data-source="bus_kpi" data-field="fuel_over_l" data-row="0">—</div><div class="sub">топливо не сходится с пробегом: <span data-draw="bfuelissue" data-source="bus_kpi" data-field="fuel_issue_buses" data-row="0">—</span> маш.</div></div>
+        <div class="card tile rv rv-dir rv-mech"><div class="top"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="lab">ТО и документы</span></div><div class="big" data-draw="bservice" data-source="bus_kpi" data-field="service_alerts" data-row="0">—</div><div class="sub">срочно: <span data-draw="burgentbus" data-source="bus_kpi" data-field="urgent_bus" data-row="0">—</span> — <span data-draw="burgentstatus" data-source="bus_kpi" data-field="urgent_status" data-row="0">—</span></div></div>
+        <div class="card tile rv rv-dir rv-mech"><div class="top"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M9 6l1.5-2h3L15 6"/></svg></span><span class="lab">Дней без фото одометра</span></div><div class="big" data-draw="bmissing" data-source="bus_kpi" data-field="missing_reports" data-row="0">—</div><div class="sub">за неделю по всем машинам</div></div>
+      </div>
+      <div class="card rv rv-dir rv-mech" id="bus-km-card"><h3>Пробег за неделю</h3><div class="tw">
+        <table id="bus-km-table" data-source="bus_week" data-row-key="bus">
+          <thead><tr><th data-field="bus">Автобус</th><th data-field="site">Объект</th><th class="n" data-field="plan_km">По маршруту, км</th><th class="n" data-field="allowed_km">Разрешено, км</th><th class="n" data-field="fact_km">Факт, км</th><th class="n" data-field="km_over">Сверх, км</th><th class="n" data-field="missing_reports">Без фото</th><th data-field="km_verdict">Статус</th></tr></thead>
+          <tbody data-draw="buskmrows"></tbody>
+        </table></div></div>
+      <div class="card mt rv rv-dir rv-acc" id="bus-fuel-card"><h3>Топливо за неделю</h3><div class="tw">
+        <table id="bus-fuel-table" data-source="bus_week" data-row-key="bus">
+          <thead><tr><th data-field="bus">Автобус</th><th class="n" data-field="norm_l100">Норма, л/100</th><th class="n" data-field="fuel_limit_l">Лимит, л</th><th class="n" data-field="fuel_norm_fact_l">Норма на факт. км, л</th><th class="n" data-field="liters">Заправлено, л</th><th class="n" data-field="fuel_over_l">Сверх лимита, л</th><th class="n" data-field="fuel_vs_norm_pct">К норме</th><th data-field="fuel_verdict">Статус</th></tr></thead>
+          <tbody data-draw="busfuelsum"></tbody>
+        </table></div></div>
+      <div class="card mt rv rv-dir rv-mech" id="bus-day-card"><h3>Одометр за последний день</h3><div class="tw">
+        <table id="bus-day-table" data-source="bus_day" data-row-key="date,bus">
+          <thead><tr><th data-field="bus">Автобус</th><th data-field="site">Объект</th><th class="n" data-field="odo_start">Утро</th><th class="n" data-field="odo_end">Вечер</th><th class="n" data-field="route_km">Маршрут, км</th><th class="n" data-field="fact_km">Факт, км</th><th class="n" data-field="dev_km">Отклонение</th><th data-field="photo">Фото</th></tr></thead>
+          <tbody data-draw="busdayrows"></tbody>
+        </table></div></div>
+      <div class="card mt rv rv-dir rv-acc" id="bus-refuel-card"><h3>Заправки по топливным картам</h3><div class="tw">
+        <table id="bus-refuel-table" data-source="bus_fuel_rows" data-row-key="date,time,bus">
+          <thead><tr><th data-field="date">Дата</th><th data-field="bus">Автобус</th><th data-field="station">АЗС</th><th class="n" data-field="liters">Литры</th><th data-field="full_tank">До полного</th><th data-field="flag">Внимание</th></tr></thead>
+          <tbody data-draw="busfuelrows"></tbody>
+        </table></div></div>
+      <div class="card mt rv rv-dir rv-mech" id="bus-service-card"><h3>ТО, техосмотр и страховка</h3><div class="tw">
+        <table id="bus-service-table" data-source="bus_service" data-row-key="bus">
+          <thead><tr><th data-field="bus">Автобус</th><th class="n" data-field="current_km">Пробег сейчас</th><th class="n" data-field="km_to_service">До ТО, км</th><th data-field="inspection_due">Техосмотр</th><th data-field="insurance_due">Страховка</th><th data-field="status">Статус</th></tr></thead>
+          <tbody data-draw="busservicerows"></tbody>
+        </table></div></div>
+      <div class="card mt" id="bus-roles-card"><h3>Кто что делает</h3><div class="tw">
+        <table><thead><tr><th></th><th>Директор</th><th>Механик</th><th>Бухгалтер</th></tr></thead><tbody>
+          <tr><td class="strong">Расстояния и нормы</td><td>утверждает, меняет только он</td><td>вносит расстояния до объектов</td><td>видит</td></tr>
+          <tr><td class="strong">Одометр и путевые листы</td><td>видит итог</td><td>проверяет, что все сдали фото</td><td>списывает топливо по путевым</td></tr>
+          <tr><td class="strong">Топливные карты</td><td>видит расхождения</td><td>—</td><td>загружает выгрузку, ставит лимиты</td></tr>
+          <tr><td class="strong">ТО, техосмотр, страховка</td><td>получает напоминания</td><td>ведёт</td><td>видит расходы</td></tr>
+        </tbody></table></div>
+        <p class="note" style="margin:10px 0 0">Переключатель «Вид для» показывает, что увидит каждый. В рабочей версии у каждого будет свой вход, и чужие разделы ему просто не откроются.</p></div>
+      <details class="bus-defs">
+        <summary>Как считаются показатели</summary>
+        <p><b>Разрешённый пробег</b> = сумма маршрутов за неделю (расстояние до объекта × 2) + 7 % допуска.</p>
+        <p><b>Лимит топлива</b> = разрешённый пробег × норма расхода (л/100 км) / 100 × 1,1 (зимняя надбавка). <b>Норма на фактические км</b> — то же по пробегу с одометра.</p>
+        <p><b>Статус:</b> «Лишний пробег» — факт больше разрешённого; «Топливо не сходится» — заправлено больше нормы на фактические км более чем на 5 % (возможен слив или неисправность); «Нет отчёта» — был день без фото одометра.</p>
+        <p><b>Вне рабочего времени</b> — заправка в выходные, до 06:00 или после 20:00. <b>ТО</b>: «скоро» — меньше 1 000 км; техосмотр и страховка: «скоро» — меньше 30 дней.</p>
+      </details>
+    </section>
     <section class="page" id="fuel" hidden>
       <div class="ph"><div class="caps">Топливо и автопарк</div><h2>Расход против нормы по пробегу</h2><p class="note">Норма считается от пробега по GPS: пробег × норма расхода машины + 10&nbsp;% зимней надбавки. Если факт выше лимита, но в пределах нормы — занижен лимит, а не виноват водитель. Если факт выше нормы — нужно разбираться.</p></div>
       <div class="tiles" id="fuel-tiles" style="margin-bottom:12px">
@@ -313,5 +383,6 @@ html,body{margin:0;padding:0;background:#f2f2f7}
 <script src="dash.js"></script>
 <script src="core.js"></script>
 <script src="draw.js"></script>
+<script src="buses.js"></script>
 </body>
 </html>

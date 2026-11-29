@@ -9,5 +9,8 @@ window.PANEL_SOURCES = {
   crews: "crews.csv",            // бригады
   sites: "sites.csv",            // объекты
   tenders: "tenders.csv",        // тендеры
-  materials: "materials.csv"     // материалы: смета против факта
+  materials: "materials.csv",    // материалы: смета против факта
+  buses: "buses.csv",            // микроавтобусы: справочник, нормы, ТО
+  bus_days: "bus_days.csv",      // микроавтобусы: одометр утром и вечером
+  bus_fuel: "bus_fuel.csv"       // микроавтобусы: заправки по картам
 };
