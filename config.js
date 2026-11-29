@@ -1,13 +1,13 @@
 // Откуда панель берёт данные.
-// Сейчас — демо-файлы из папки data/.
+// Сейчас — демо-файлы из папки .
 // Позже сюда можно вставить ссылки на опубликованные листы Google Таблицы в формате CSV
 // (Файл → Поделиться → Опубликовать в интернете → выбрать лист → CSV).
 // Внимание: опубликованный лист может открыть любой, у кого есть ссылка.
 window.PANEL_SOURCES = {
-  fleet: "data/fleet_weekly.csv",     // топливо по машинам по неделям
-  fuel_flags: "data/fuel_flags.csv",  // подозрительные заправки
-  crews: "data/crews.csv",            // бригады
-  sites: "data/sites.csv",            // объекты
-  tenders: "data/tenders.csv",        // тендеры
-  materials: "data/materials.csv"     // материалы: смета против факта
+  fleet: "fleet_weekly.csv",     // топливо по машинам по неделям
+  fuel_flags: "fuel_flags.csv",  // подозрительные заправки
+  crews: "crews.csv",            // бригады
+  sites: "sites.csv",            // объекты
+  tenders: "tenders.csv",        // тендеры
+  materials: "materials.csv"     // материалы: смета против факта
 };
