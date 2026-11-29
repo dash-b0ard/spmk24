@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>СПМК-24 — панель директора</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<style>
+.sp{--p-bg:#f2f2f7;--p-surface:#fff;--p-surface-2:#f4f4f7;--p-border:#e5e5ea;--p-muted:#6e6e73;--p-text:#1d1d1f;--p-accent:#0963cc;--p-accent-soft:#e8f1fd;--p-ok:#177a33;--p-ok-soft:#e7f6eb;--p-warn:#a85700;--p-warn-soft:#fff1dc;--p-bad:#d1281e;--p-bad-soft:#ffeceb;--p-demo:#7a4fd6;--p-demo-soft:#f1ebfd;
+  --color-fg:var(--p-text);--color-fg-muted:var(--p-muted);--color-bg:var(--p-bg);--color-panel:var(--p-surface);--color-border-line:var(--p-border);--color-ok:var(--p-ok);--color-warn:var(--p-warn);--color-bad:var(--p-bad);
+  --cds-chart-grid:#ececf0;--cds-chart-axis:#d2d2d7;--cds-chart-reference:#86868b;--cds-chart-status-critical:#d1281e;--cds-text-secondary:#6e6e73;--cds-surface-popover:#fff;--cds-border:#e5e5ea;--cds-shadow-popover:0 0 0 .5px #0000000f,0 12px 40px #0000001f;
+  --sp-shadow:0 0 0 .5px #0000000d,0 1px 2px #0000000a,0 8px 24px #0000000d;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.5;letter-spacing:-.006em;color:var(--p-text);background:var(--p-bg);container-type:inline-size;-webkit-font-smoothing:antialiased;color-scheme:light}
+.sp *{box-sizing:border-box}
+.sp .shell{display:grid;grid-template-columns:minmax(0,1fr);min-height:100%}
+.sp .side{background:var(--p-surface);border-bottom:1px solid var(--p-border);padding:18px 14px}
+.sp .main{padding:20px 16px 40px;min-width:0}
+@container (min-width:860px){
+  .sp .shell{grid-template-columns:280px minmax(0,1fr)}
+  .sp .side{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;border-bottom:none;border-right:1px solid var(--p-border);min-height:100vh}
+  .sp .main{padding:28px 32px 48px}
+}
+.sp .brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.sp .logo{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--p-text);color:#fff;font-weight:700;font-size:12px;letter-spacing:.02em}
+.sp .bn{font-weight:600;font-size:14.5px;letter-spacing:-.015em}
+.sp .bs{font-size:12px;color:var(--p-muted)}
+.sp .demo{display:inline-block;margin:12px 6px 0;padding:2px 10px;border-radius:999px;background:var(--p-demo-soft);color:var(--p-demo);font-size:11px;font-weight:600}
+.sp .caps{text-transform:uppercase;letter-spacing:.06em;color:var(--p-muted);font-size:10.5px;font-weight:600}
+.sp .side-caps{margin:18px 6px 6px}
+.sp .topic{border-radius:12px;margin-bottom:2px}
+.sp .topic>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:12px;cursor:pointer;user-select:none;font-weight:500;font-size:13.5px}
+.sp .topic>summary::-webkit-details-marker{display:none}
+.sp .topic>summary:hover{background:var(--p-surface-2)}
+.sp .topic.active>summary{background:var(--p-accent-soft);color:var(--p-accent)}
+.sp .tn{flex:1;min-width:0}
+.sp .ti{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px}
+.sp .ti svg,.sp .ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sp .c1{background:#e8f1fd;color:#0963cc}.sp .c2{background:#f1ebfd;color:#7a4fd6}.sp .c3{background:#fff1dc;color:#a85700}.sp .c4{background:#e7f6eb;color:#177a33}.sp .c5{background:#ffeceb;color:#d1281e}.sp .c6{background:#e6f6f2;color:#0f8a6a}.sp .c7{background:#f4f4f7;color:#6e6e73}
+.sp .chev{flex:none;width:14px;height:14px;fill:none;stroke:var(--p-muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.sp .topic[open] .chev{transform:rotate(90deg)}
+.sp .topic ul{margin:4px 0 10px;padding:0 8px 0 46px;list-style:none}
+.sp .topic li{position:relative;font-size:12.5px;color:var(--p-muted);line-height:1.45;margin:5px 0}
+.sp .topic li::before{content:"";position:absolute;left:-12px;top:.6em;width:5px;height:5px;border-radius:50%;background:#c7c7cc}
+.sp .topic li b{color:var(--p-text);font-weight:600;font-variant-numeric:tabular-nums}
+.sp .topic li b.bad{color:var(--p-bad)}.sp .topic li b.warn{color:var(--p-warn)}.sp .topic li b.good{color:var(--p-ok)}
+.sp .ph{margin-bottom:16px}
+.sp .ph h2{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:2px 0 6px;line-height:1.2}
+.sp .note{color:var(--p-muted);font-size:13px;margin:0 0 14px;max-width:80ch;line-height:1.55}
+.sp .card{background:var(--p-surface);border-radius:16px;padding:18px;min-width:0;box-shadow:var(--sp-shadow)}
+.sp .hero{margin-bottom:16px}
+.sp .lede{font-size:15px;margin:0;line-height:1.65;max-width:80ch}
+.sp .lede b{font-weight:600}
+.sp .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.sp .tile .top{display:flex;align-items:center;gap:8px}
+.sp .ico{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--p-surface-2);color:var(--p-text)}
+.sp .tile .lab{text-transform:uppercase;letter-spacing:.05em;color:var(--p-muted);font-size:10.5px;font-weight:600;line-height:1.3}
+.sp .tile .big{font-size:26px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:10px 0 2px;white-space:nowrap}
+.sp .tile .sub{font-size:12px;color:var(--p-muted);line-height:1.4}
+.sp .big.bad{color:var(--p-bad)}.sp .big.warn{color:var(--p-warn)}.sp .big.good{color:var(--p-ok)}
+.sp h3{font-size:14.5px;font-weight:600;letter-spacing:-.01em;margin:0 0 10px}
+.sp .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;margin-bottom:12px}
+.sp .mt{margin-top:12px}
+.sp .chart{position:relative;min-height:220px}
+.sp .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--p-muted);margin-bottom:8px}
+.sp .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sp .sw.line{height:3px;vertical-align:middle}
+.sp .sw.ref{height:0;border-top:2px dashed #86868b;border-radius:0;vertical-align:middle}
+.sp .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin-bottom:12px}
+.sp .stage{border-radius:14px;padding:12px 14px;background:var(--p-surface);box-shadow:var(--sp-shadow);border-top:3px solid #d2d2d7}
+.sp .stage.s-work{border-top-color:var(--p-warn)}.sp .stage.s-sent{border-top-color:var(--p-accent)}.sp .stage.s-won{border-top-color:var(--p-ok)}.sp .stage.s-lost{border-top-color:var(--p-bad)}
+.sp .stage .nm{text-transform:uppercase;letter-spacing:.05em;color:var(--p-muted);font-size:10px;font-weight:600}
+.sp .stage .ct{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0 0}
+.sp .stage .sm{font-size:12px;color:var(--p-muted);font-variant-numeric:tabular-nums}
+.sp .tw{overflow-x:auto;margin:0 -4px}
+.sp table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.sp th{text-align:left;text-transform:uppercase;letter-spacing:.05em;font-size:10px;font-weight:600;color:var(--p-muted);border-bottom:1px solid var(--p-border);padding:8px 10px;white-space:nowrap;vertical-align:bottom}
+.sp td{border-bottom:1px solid var(--p-border);padding:10px 10px;vertical-align:middle}
+.sp tbody tr:last-child td{border-bottom:none}
+.sp tbody tr:hover td{background:var(--p-surface-2)}
+.sp tr.dim td{color:var(--p-muted)}
+.sp tr.pick{cursor:pointer}
+.sp tr.sel td{background:var(--p-accent-soft)}
+.sp td.n,.sp th.n{text-align:right;white-space:nowrap}
+.sp td.strong{font-weight:600;min-width:160px}
+.sp .subt{font-weight:400;color:var(--p-muted);font-size:11.5px;margin-top:2px}
+.sp .badge{display:inline-block;padding:2px 9px;border-radius:999px;white-space:nowrap;font-size:11px;font-weight:600}
+.sp .b-bad{background:var(--p-bad-soft);color:var(--p-bad)}.sp .b-warn{background:var(--p-warn-soft);color:var(--p-warn)}.sp .b-ok{background:var(--p-ok-soft);color:var(--p-ok)}.sp .b-info{background:var(--p-surface-2);color:var(--p-muted)}.sp .b-acc{background:var(--p-accent-soft);color:var(--p-accent)}
+.sp .bad{color:var(--p-bad)}.sp .warn{color:var(--p-warn)}.sp .good{color:var(--p-ok)}
+.sp .chip{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--p-surface-2);font-size:11px;white-space:nowrap}
+.sp .prog{position:relative;height:6px;background:#ececf0;border-radius:3px;min-width:80px;margin-top:5px}
+.sp .prog i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.sp .prog b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--p-text);border-radius:1px}
+.sp .pickrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.sp .pickrow .dash-select{min-width:220px;max-width:100%}
+.sp .tip{position:absolute;pointer-events:none;background:#fff;box-shadow:var(--cds-shadow-popover);border-radius:10px;padding:8px 10px;font-size:12px;white-space:nowrap;z-index:3;line-height:1.5}
+.sp .tip .t1{font-weight:600}.sp .tip .t2{color:var(--p-muted)}
+.sp svg text{font-family:inherit;font-size:11.5px}
+.sp svg .lbl{fill:var(--p-text)}
+.sp svg .val{fill:var(--p-muted);font-variant-numeric:tabular-nums}
+.sp .axis text{fill:var(--p-muted);font-size:11px}
+.sp .axis path,.sp .axis line{stroke:#d2d2d7}
+.sp .err{color:var(--p-bad);font-size:12px}
+.sp .srcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.sp .srcgrid .card{font-size:12.5px;line-height:1.55}
+.sp .srcgrid p{margin:0 0 6px;color:var(--p-muted)}
+.sp .srcgrid .how{color:var(--p-text);font-weight:500}
+.sp .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--p-surface-2);color:var(--p-muted);margin:2px 4px 0 0}
+.sp details#definitions{margin-top:20px;font-size:12.5px;color:var(--p-muted);line-height:1.6}
+.sp details#definitions summary{cursor:pointer;color:var(--p-text);font-weight:500}
+@media print{.sp .side{display:none}.sp .shell{display:block}.sp .page{break-before:page}.sp .card,.sp .stage{box-shadow:none;border:1px solid var(--p-border)}}
+html,body{margin:0;padding:0;background:#f2f2f7}
+.sp{min-height:100vh}
+.sp .dash-select{appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;color:var(--p-text);background-color:#fff;border:1px solid var(--p-border);border-radius:10px;padding:7px 32px 7px 12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+.dash-skeleton{color:transparent!important;background:#e9e9ee;border-radius:6px;animation:sp-pulse 1.4s ease-in-out infinite}
+@keyframes sp-pulse{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.dash-skeleton{animation:none}}
+.sp #flags-table td:first-child{white-space:nowrap}
+.sp .foot{margin-top:28px;font-size:11.5px;color:var(--p-muted)}
+</style>
+
+<div class="sp">
+  <div class="shell">
+    <aside class="side" id="sidebar">
+      <div class="brand"><span class="logo">С24</span><div><div class="bn">Слуцкая СПМК-24</div><div class="bs">Панель директора</div></div></div>
+      <span class="demo" id="demo-note">Демо-данные</span>
+      <div class="caps side-caps">Разделы</div>
+      <details class="topic active" data-topic="overview" open>
+        <summary><span class="ti c1"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><span class="tn">Обзор</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+        <ul><li>Тендеров в работе: <b data-draw="tactive" data-source="kpi" data-field="tenders_active" data-row="0">—</b> на <b data-draw="tactivek" data-source="kpi" data-field="tenders_active_k" data-row="0">—</b></li><li>Отстают от графика: <b data-draw="behindn" data-source="kpi" data-field="sites_behind" data-row="0">—</b> из <b data-draw="sitestotal" data-source="kpi" data-field="sites_total" data-row="0">—</b> объектов</li><li>Материалы сверх сметы: <b data-draw="matdev" data-source="kpi" data-field="mat_dev_byn" data-row="0">—</b></li><li>Топливо: <b data-draw="ovrpct" data-source="kpi" data-field="overrun_pct" data-row="0">—</b> к норме за неделю</li></ul>
+      </details>
+      <details class="topic" data-topic="tenders">
+        <summary><span class="ti c2"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 3H8z"/><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 11h8M8 15h5"/></svg></span><span class="tn">Тендеры</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+        <ul><li>Ближайшая подача — <b data-draw="nextdl" data-source="kpi" data-field="next_deadline" data-row="0">—</b>, <span data-draw="nexttender" data-source="kpi" data-field="next_tender" data-row="0">—</span></li><li>Готовим документы: <b data-draw="stagecount" data-stage="Готовим документы" data-source="tender_stages" data-field="count" data-where="status=Готовим документы">—</b></li><li>Доля побед: <b data-draw="winrate" data-source="kpi" data-field="win_rate" data-row="0">—</b></li></ul>
+      </details>
+      <details class="topic" data-topic="materials">
+        <summary><span class="ti c3"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span><span class="tn">Материалы и сметы</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+        <ul><li>Сверх сметы: <b data-draw="matdev" data-source="kpi" data-field="mat_dev_byn" data-row="0">—</b> (<b data-draw="matdevpct" data-source="kpi" data-field="mat_dev_pct" data-row="0">—</b>)</li><li>Больше всего — <b data-draw="mattoplede" data-source="kpi" data-field="mat_top_site" data-row="0">—</b></li><li>Главная причина — <b data-draw="matcause" data-source="kpi" data-field="mat_cause" data-row="0">—</b></li></ul>
+      </details>
+      <details class="topic" data-topic="sites">
+        <summary><span class="ti c4"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tn">Объекты</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+        <ul><li>Срыв графика: <b data-draw="sitescrit" data-source="kpi" data-field="sites_critical" data-row="0">—</b>, отставание от 5 п.п.: <b data-draw="behindn" data-source="kpi" data-field="sites_behind" data-row="0">—</b></li><li>Хуже всего — <b data-draw="worstsite" data-source="kpi" data-field="worst_site" data-row="0">—</b> (<b data-draw="worstlag" data-source="kpi" data-field="worst_lag" data-row="0">—</b>)</li></ul>
+      </details>
+      <details class="topic" data-topic="fuel">
+        <summary><span class="ti c5"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10"/><path d="M14 8l3 3v6a2 2 0 0 0 4 0V9l-3-3"/></svg></span><span class="tn">Топливо и автопарк</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+        <ul><li>Перерасход: <b data-draw="ovrl" data-source="kpi" data-field="overrun_l" data-row="0">—</b> (<b data-draw="ovrpct" data-source="kpi" data-field="overrun_pct" data-row="0">—</b>)</li><li>Машин на проверку: <b data-draw="checkn" data-source="kpi" data-field="check_count" data-row="0">—</b></li><li>Подозрительных заправок: <b data-draw="flagsn" data-source="kpi" data-field="flags_count" data-row="0">—</b></li></ul>
+      </details>
+      <details class="topic" data-topic="people">
+        <summary><span class="ti c6"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5 5"/></svg></span><span class="tn">Бригады</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+        <ul><li>Выполнение плана: <b data-draw="crewpct" data-source="kpi" data-field="crew_pct" data-row="0">—</b></li><li>Бригад ниже 90 %: <b data-draw="crewslow" data-source="kpi" data-field="crews_low" data-row="0">—</b></li><li>Нарушений охраны труда: <b data-draw="safetyn" data-source="kpi" data-field="safety_total" data-row="0">—</b></li></ul>
+      </details>
+      <details class="topic" data-topic="data">
+        <summary><span class="ti c7"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="tn">Откуда данные</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+        <ul><li>GPS и топливные карты — автоматически</li><li>Прорабы — через Telegram-бота</li><li>Сметы, закупки, деньги — выгрузка из сметной программы и 1С</li></ul>
+      </details>
+    </aside>
+    <main class="main" id="main">
+    <section class="page" id="overview">
+      <div class="ph"><div class="caps">Обзор</div><h2>Как идут дела на этой неделе</h2></div>
+      <div class="card hero"><p class="lede" id="lede">В работе <b data-draw="tactivelede" class="dash-skeleton" data-source="kpi" data-field="tenders_active" data-row="0">—</b> тендеров на <b data-draw="tsumlede" class="dash-skeleton" data-source="kpi" data-field="tenders_active_k" data-row="0">—</b>. От графика отстают <b data-draw="behindlede" class="dash-skeleton" data-source="kpi" data-field="sites_behind" data-row="0">—</b> из <b data-draw="sitestotal" class="dash-skeleton" data-source="kpi" data-field="sites_total" data-row="0">—</b> объектов, материалы обходятся на <b data-draw="matlede" class="dash-skeleton" data-source="kpi" data-field="mat_dev_pct" data-row="0">—</b> дороже сметы, больше всего — <b data-draw="mattoplede" class="dash-skeleton" data-source="kpi" data-field="mat_top_site" data-row="0">—</b>. Неделя с <b data-draw="week" class="dash-skeleton" data-source="kpi" data-field="week" data-row="0">—</b>: автопарк сжёг на <b data-draw="ovrabs" class="dash-skeleton" data-source="kpi" data-field="overrun_pct" data-row="0">—</b> <span data-draw="ovrword"></span> нормы по пробегу, лидер перерасхода — <b data-draw="topveh" class="dash-skeleton" data-source="kpi" data-field="top_vehicle" data-row="0">—</b>. Бригады выполнили <b data-draw="crewlede" class="dash-skeleton" data-source="kpi" data-field="crew_pct" data-row="0">—</b> плана по нарядам.</p></div>
+      <div class="tiles" id="tiles">
+    <div class="card tile" id="tile-tenders">
+      <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 3H8z"/><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 11h8M8 15h5"/></svg></span><span class="lab">Тендеры в работе</span></div>
+      <div class="big" data-draw="tactive" data-source="kpi" data-field="tenders_active" data-row="0">—</div>
+      <div class="sub">на <span data-draw="tactivek" data-source="kpi" data-field="tenders_active_k" data-row="0">—</span></div>
+    </div>
+    <div class="card tile" id="tile-winrate">
+      <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="lab">Доля побед в тендерах</span></div>
+      <div class="big" data-draw="winrate" data-source="kpi" data-field="win_rate" data-row="0">—</div>
+      <div class="sub"><span data-draw="twon" data-source="kpi" data-field="tenders_won" data-row="0">—</span> из <span data-draw="tclosed" data-source="kpi" data-field="tenders_closed" data-row="0">—</span> завершённых</div>
+    </div>
+    <div class="card tile" id="tile-materials">
+      <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></span><span class="lab">Материалы сверх сметы</span></div>
+      <div class="big" data-draw="matdev" data-source="kpi" data-field="mat_dev_byn" data-row="0">—</div>
+      <div class="sub"><span data-draw="matdevpct" data-source="kpi" data-field="mat_dev_pct" data-row="0">—</span> к смете на выполненный объём</div>
+    </div>
+    <div class="card tile" id="tile-sites">
+      <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="lab">Объекты с отставанием</span></div>
+      <div class="big" data-draw="behindn" data-source="kpi" data-field="sites_behind" data-row="0">—</div>
+      <div class="sub">отстают от графика на 5 п.п. и больше</div>
+    </div>
+    <div class="card tile" id="tile-fuel">
+      <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10"/><path d="M14 8l3 3v6a2 2 0 0 0 4 0V9l-3-3"/></svg></span><span class="lab">Перерасход топлива, неделя</span></div>
+      <div class="big" data-draw="ovrl" data-source="kpi" data-field="overrun_l" data-row="0">—</div>
+      <div class="sub"><span data-draw="ovrpct" data-source="kpi" data-field="overrun_pct" data-row="0">—</span> к норме · неделей ранее <span data-draw="ovrprev" data-source="kpi" data-field="prev_overrun_pct" data-row="0">—</span></div>
+    </div>
+    <div class="card tile" id="tile-crews">
+      <div class="top"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5 5"/></svg></span><span class="lab">Выполнение нарядов, ноябрь</span></div>
+      <div class="big" data-draw="crewpct" data-source="kpi" data-field="crew_pct" data-row="0">—</div>
+      <div class="sub">нормо-часы: сделано / план</div>
+    </div>
+  </div>
+    </section>
+    <section class="page" id="tenders" hidden>
+      <div class="ph"><div class="caps">Тендеры</div><h2>Воронка тендеров</h2><p class="note">Все торги в одном месте: найденные на icetrade.by, goszakupki.by и butb.by, расчёт себестоимости, наша ставка, готовность документов и итог. Ближайший срок подачи — <b data-draw="nextdl" data-source="kpi" data-field="next_deadline" data-row="0">—</b> (<span data-draw="nextdays"></span>), <span data-draw="nexttender" data-source="kpi" data-field="next_tender" data-row="0">—</span>.</p></div>
+      <div class="stages" id="stages">
+    <div class="stage"><div class="nm">Найден</div><div class="ct" data-draw="stagecount" data-stage="Найден" data-source="tender_stages" data-field="count" data-where="status=Найден">—</div><div class="sm" data-draw="stagesum" data-stage="Найден" data-source="tender_stages" data-field="sum_k" data-where="status=Найден">—</div></div>
+    <div class="stage s-work"><div class="nm">Считаем</div><div class="ct" data-draw="stagecount" data-stage="Считаем" data-source="tender_stages" data-field="count" data-where="status=Считаем">—</div><div class="sm" data-draw="stagesum" data-stage="Считаем" data-source="tender_stages" data-field="sum_k" data-where="status=Считаем">—</div></div>
+    <div class="stage s-work"><div class="nm">Готовим документы</div><div class="ct" data-draw="stagecount" data-stage="Готовим документы" data-source="tender_stages" data-field="count" data-where="status=Готовим документы">—</div><div class="sm" data-draw="stagesum" data-stage="Готовим документы" data-source="tender_stages" data-field="sum_k" data-where="status=Готовим документы">—</div></div>
+    <div class="stage s-sent"><div class="nm">Подано</div><div class="ct" data-draw="stagecount" data-stage="Подано" data-source="tender_stages" data-field="count" data-where="status=Подано">—</div><div class="sm" data-draw="stagesum" data-stage="Подано" data-source="tender_stages" data-field="sum_k" data-where="status=Подано">—</div></div>
+    <div class="stage s-won"><div class="nm">Выиграно</div><div class="ct" data-draw="stagecount" data-stage="Выиграно" data-source="tender_stages" data-field="count" data-where="status=Выиграно">—</div><div class="sm" data-draw="stagesum" data-stage="Выиграно" data-source="tender_stages" data-field="sum_k" data-where="status=Выиграно">—</div></div>
+    <div class="stage s-lost"><div class="nm">Проиграно</div><div class="ct" data-draw="stagecount" data-stage="Проиграно" data-source="tender_stages" data-field="count" data-where="status=Проиграно">—</div><div class="sm" data-draw="stagesum" data-stage="Проиграно" data-source="tender_stages" data-field="sum_k" data-where="status=Проиграно">—</div></div>
+  </div>
+  <div class="card" id="tenders-card">
+    <div class="tw">
+      <table id="tenders-table" data-source="tender_rows" data-row-key="id">
+        <thead><tr>
+          <th data-field="name">Объект и заказчик</th><th data-field="platform">Площадка</th><th data-field="deadline">Подача до</th><th class="n" data-field="start_price_k">Нач. цена, тыс.</th><th class="n" data-field="our_bid_k">Наша ставка, тыс.</th><th class="n" data-field="margin_pct">Маржа</th><th data-field="docs_pct">Документы</th><th data-field="status">Этап</th><th data-field="owner">Ответственный</th>
+        </tr></thead>
+        <tbody data-draw="tenderrows"></tbody>
+      </table>
+    </div>
+  </div>
+    </section>
+    <section class="page" id="materials" hidden>
+      <div class="ph"><div class="caps">Материалы и сметы</div><h2>Смета против факта</h2><p class="note">Сколько материалов положено по смете на уже выполненный объём работ — и сколько закуплено и списано по факту. Отклонение делится на две части: <b>перерасход объёма</b> (брак, воровство, ошибка в смете) и <b>рост цены</b> (подорожание у поставщика). Нажмите на объект, чтобы увидеть детали.</p></div>
+      <div class="grid2">
+    <div class="card" id="costs-card">
+      <h3>Материалы по объектам, BYN</h3>
+      <div class="tw">
+        <table id="costs-table" data-source="site_costs" data-row-key="site">
+          <thead><tr><th data-field="site">Объект</th><th class="n" data-field="cost_plan">По смете</th><th class="n" data-field="cost_fact">Факт</th><th class="n" data-field="dev_byn">Разница</th><th class="n" data-field="dev_pct">%</th></tr></thead>
+          <tbody data-draw="costrows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" id="matbars-card">
+      <div class="pickrow"><select class="dash-select" data-draw="sitepick" aria-label="Объект" data-source="site_costs"></select><span class="note" style="margin:0">сверх сметы: <b data-draw="matsitedev" data-source="site_costs" data-field="dev_byn">—</b></span></div>
+      <div class="legend"><span><i class="sw" data-sw="2"></i>Перерасход объёма</span><span><i class="sw" data-sw="1"></i>Рост цены</span></div>
+      <div class="chart" data-draw="matbars" data-source="mat_rows"></div>
+    </div>
+  </div>
+  <div class="card" id="matrows-card">
+    <h3>Материалы: <span data-draw="matsite" data-source="site_costs" data-field="site">—</span></h3>
+    <div class="tw">
+      <table id="mat-table" data-source="mat_rows" data-row-key="site,material">
+        <thead><tr><th data-field="material">Материал</th><th class="n" data-field="qty_plan">Объём по смете</th><th class="n" data-field="qty_fact">Объём факт</th><th class="n" data-field="qty_dev_pct">Δ объём</th><th class="n" data-field="price_plan">Цена по смете</th><th class="n" data-field="price_fact">Цена факт</th><th class="n" data-field="price_dev_pct">Δ цена</th><th class="n" data-field="dev_byn">Итого, BYN</th></tr></thead>
+        <tbody data-draw="matrows"></tbody>
+      </table>
+    </div>
+  </div>
+    </section>
+    <section class="page" id="sites" hidden>
+      <div class="ph"><div class="caps">Объекты</div><h2>Готовность и график</h2><p class="note">Полоса — фактическая готовность, чёрная риска — где объект должен быть по графику на сегодня.</p></div>
+      <div class="card" id="sites-card">
+    <div class="tw">
+      <table id="sites-table" data-source="site_kpi" data-row-key="site">
+        <thead><tr><th data-field="site">Объект</th><th data-field="fact_pct">Готовность</th><th class="n" data-field="plan_pct">По графику</th><th class="n" data-field="lag_pp">Отставание</th><th class="n" data-field="spent_pct">Освоено бюджета</th><th data-field="deadline">Сдача</th><th data-field="status">Статус</th></tr></thead>
+        <tbody data-draw="siterows"></tbody>
+      </table>
+    </div>
+  </div>
+    </section>
+    <section class="page" id="fuel" hidden>
+      <div class="ph"><div class="caps">Топливо и автопарк</div><h2>Расход против нормы по пробегу</h2><p class="note">Норма считается от пробега по GPS: пробег × норма расхода машины + 10&nbsp;% зимней надбавки. Если факт выше лимита, но в пределах нормы — занижен лимит, а не виноват водитель. Если факт выше нормы — нужно разбираться.</p></div>
+      <div class="tiles" id="fuel-tiles" style="margin-bottom:12px">
+    <div class="card tile" id="tile-check"><div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span><span class="lab">Машин на проверку</span></div><div class="big" data-draw="checkn" data-source="kpi" data-field="check_count" data-row="0">—</div><div class="sub">перерасход больше 15&nbsp;% к норме</div></div>
+    <div class="card tile" id="tile-flags"><div class="top"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="lab">Подозрительные заправки, неделя</span></div><div class="big" data-draw="flagsn" data-source="kpi" data-field="flags_count" data-row="0">—</div><div class="sub">карта не сходится с GPS или датчиком в баке</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card" id="veh-chart-card"><h3>Перерасход к норме по машинам</h3><div class="chart" data-draw="vehbars" data-source="fleet_last"></div></div>
+    <div class="card" id="weeks-chart-card"><h3>Весь автопарк по неделям, литры</h3>
+      <div class="legend"><span><i class="sw line" data-sw="0"></i>Факт по картам</span><span><i class="sw line" data-sw="1"></i>Норма по пробегу</span><span><i class="sw ref"></i>Лимит</span></div>
+      <div class="chart" data-draw="weeks" data-source="fleet_weeks"></div></div>
+  </div>
+  <div class="card" id="veh-table-card"><h3>Машины, последняя неделя</h3><div class="tw">
+    <table id="veh-table" data-source="fleet_last" data-row-key="plate">
+      <thead><tr><th data-field="plate">Госномер</th><th data-field="model">Машина</th><th data-field="driver">Водитель</th><th class="n" data-field="km">Пробег, км</th><th class="n" data-field="norm_l">Норма, л</th><th class="n" data-field="limit_l">Лимит, л</th><th class="n" data-field="fact_l">Факт, л</th><th class="n" data-field="over_norm_pct">К норме</th><th data-field="verdict">Вывод</th></tr></thead>
+      <tbody data-draw="vehrows"></tbody>
+    </table></div></div>
+  <div class="card mt" id="flags-card"><h3>Подозрительные заправки</h3><div class="tw">
+    <table id="flags-table" data-source="fuel_flags" data-row-key="date">
+      <thead><tr><th data-field="date">Дата</th><th data-field="plate">Госномер</th><th data-field="driver">Водитель</th><th data-field="station">АЗС</th><th class="n" data-field="liters">Литры</th><th class="n" data-field="gps_gap_km">Машина от АЗС, км</th><th data-field="reason">Что не так</th></tr></thead>
+      <tbody data-draw="flagrows"></tbody>
+    </table></div></div>
+    </section>
+    <section class="page" id="people" hidden>
+      <div class="ph"><div class="caps">Бригады</div><h2>Выполнение нарядов</h2><p class="note">Оценивается результат бригады — сколько нормо-часов работ по нарядам закрыто за месяц против плана, — а не время каждого человека.</p></div>
+      <div class="grid2">
+    <div class="card" id="crew-chart-card"><h3>Выполнение плана, ноябрь</h3><div class="chart" data-draw="crewbars" data-source="crew_kpi"></div></div>
+    <div class="card" id="crew-table-card"><h3>Бригады</h3><div class="tw">
+      <table id="crew-table" data-source="crew_kpi" data-row-key="crew">
+        <thead><tr><th data-field="crew">Бригада</th><th data-field="foreman">Прораб</th><th class="n" data-field="people">Людей</th><th class="n" data-field="output_pct">План</th><th class="n" data-field="attendance_pct">Явка</th><th class="n" data-field="safety">ОТ</th><th class="n" data-field="rework">Переделки</th></tr></thead>
+        <tbody data-draw="crewrows"></tbody>
+      </table></div></div>
+  </div>
+    </section>
+    <section class="page" id="data" hidden>
+      <div class="ph"><div class="caps">Откуда данные</div><h2>Что заполняется само, а что вносят люди</h2><p class="note">Цель — чтобы каждый вносил данные один раз, в одном месте, с телефона.</p></div>
+      <div class="srcgrid" id="sources-map">
+    <div class="card"><h3>Тендеры</h3><p class="how">icetrade.by, goszakupki.by, butb.by → карточка тендера</p><p>Тендерщик или сметчик заводит найденный тендер, сметчик считает себестоимость, директор утверждает ставку.</p><span class="tag">вручную</span><span class="tag">при каждом тендере</span></div>
+    <div class="card"><h3>Сметы и материалы</h3><p class="how">Сметная программа → экспорт в Excel</p><p>Ведомость ресурсов из сметы (объёмы и цены) — это «план». Закупки и списание из 1С — «факт».</p><span class="tag">выгрузка</span><span class="tag">раз в неделю</span></div>
+    <div class="card"><h3>Объекты</h3><p class="how">График работ + отметка прораба</p><p>Прораб раз в неделю отмечает процент готовности по этапам и прикладывает фото.</p><span class="tag">телефон</span><span class="tag">раз в неделю</span></div>
+    <div class="card"><h3>Бригады и люди</h3><p class="how">Бот или приложение для прорабов</p><p>Утром — кто на объекте, вечером — какие наряды закрыты. Наряды и табель уходят в 1С для зарплаты.</p><span class="tag">телефон</span><span class="tag">каждый день</span></div>
+    <div class="card"><h3>Топливо и машины</h3><p class="how">GPS-трекеры и датчики топлива + выгрузка топливных карт</p><p>Пробег, маршрут, заливы и сливы приходят сами; транзакции по картам — выгрузкой из кабинета.</p><span class="tag">автоматически</span><span class="tag">каждый день</span></div>
+    <div class="card"><h3>Деньги</h3><p class="how">1С: Бухгалтерия</p><p>Бюджет объекта из договора, освоение по актам С-2/С-3, оплаты заказчиков.</p><span class="tag">выгрузка</span><span class="tag">раз в месяц</span></div>
+  </div>
+      <details id="definitions">
+    <summary>Как считаются показатели</summary>
+    <p><b>Маржа тендера</b> = наша ставка / себестоимость − 1. Меньше 8&nbsp;% подсвечивается: на стройке такая маржа легко съедается подорожанием.</p>
+    <p><b>Материалы сверх сметы</b> = факт (объём × цена закупки) − смета (объём × сметная цена) на выполненный объём. Перерасход объёма = (факт − смета) по объёму × сметная цена; рост цены = (цена факт − цена по смете) × фактический объём.</p>
+    <p><b>Норма топлива, л</b> = пробег × норма расхода (л/100 км) / 100 × 1,1. <b>К норме</b> = факт / норма − 1: больше 15&nbsp;% — проверить, 5–15&nbsp;% — наблюдать.</p>
+    <p><b>Выполнение плана</b> = нормо-часы закрытых нарядов / план за месяц. <b>Отставание</b> = готовность по факту − по графику, в процентных пунктах: от 5 — «Отставание», от 10 — «Срыв графика».</p>
+  </details>
+    </section>
+      <p class="foot">Демо-данные для примера. Данные: файлы из папки data/ (настраивается в config.js).</p>
+    </main>
+  </div>
+</div>
+<script src="vendor/d3.min.js"></script>
+<script src="config.js"></script>
+<script src="dash.js"></script>
+<script src="core.js"></script>
+<script src="draw.js"></script>
+</body>
+</html>
